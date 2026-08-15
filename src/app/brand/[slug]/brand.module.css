@@ -1,0 +1,244 @@
+.brandPage {
+  min-height: 80vh;
+  background-color: #f8f9fa;
+  padding-bottom: 60px;
+}
+
+.breadcrumb {
+  background: white;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.breadcrumb a {
+  color: var(--primary-color, #1a1a1a);
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-color, #e94560);
+}
+
+.heroBanner {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: #111827;
+  margin-bottom: 30px;
+}
+
+.bannerImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  filter: blur(2px);
+  transform: scale(1.05);
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.brandHeaderBox {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: white;
+}
+
+.brandLogoContainer {
+  width: 110px;
+  height: 110px;
+  border-radius: 16px;
+  background: white;
+  padding: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brandLogoContainer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.brandTitleGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandTitleRow h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.officialBadge {
+  background: var(--accent-color, #e94560);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.brandDesc {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin: 6px 0 10px 0;
+  max-width: 600px;
+}
+
+.brandMeta {
+  display: flex;
+  gap: 15px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 30px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.filterCard {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eef2f6;
+}
+
+.filterTitle {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 14px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.categoryList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.categoryItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.categoryItem:hover, .categoryItemActive {
+  background: rgba(233, 69, 96, 0.08);
+  color: var(--accent-color, #e94560);
+  font-weight: 700;
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.countText {
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: 600;
+}
+
+.sortSelect {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 0.85rem;
+  color: #333;
+  background: white;
+  cursor: pointer;
+}
+
+.emptyState {
+  background: white;
+  border-radius: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+}
+
+.emptyState h3 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.emptyState p {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 868px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .heroBanner {
+    height: auto;
+    padding: 30px 0;
+  }
+  
+  .brandHeaderBox {
+    flex-direction: column;
+    text-align: center;
+  }
+}

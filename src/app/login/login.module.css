@@ -1,0 +1,139 @@
+.loginPage {
+  padding-bottom: 80px;
+  background: #fff;
+}
+
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?q=80&w=1200&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  padding: 60px 0;
+  color: #fff;
+  margin-bottom: 50px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.breadcrumbs {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.breadcrumbs a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.loginContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.loginCard, .newCustomerCard {
+  padding: 30px;
+  border: 1px solid #eee;
+  background: #fff;
+}
+
+.loginCard h2, .newCustomerCard h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.loginCard p, .newCustomerCard p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputGroup label {
+  font-size: 0.85rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.inputGroup label span {
+  color: #d91212;
+}
+
+.inputGroup input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.loginBtn {
+  background: #333;
+  color: #fff;
+  padding: 12px 30px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.registerBtn {
+  display: inline-block;
+  background: #333;
+  color: #fff;
+  padding: 12px 30px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.loginBtn:hover, .registerBtn:hover {
+  background: #000;
+}
+
+.forgot {
+  font-size: 0.85rem;
+  color: #666;
+  text-decoration: none;
+}
+
+.error {
+  background: #fff5f5;
+  color: #d91212;
+  padding: 10px;
+  border: 1px solid #fed7d7;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .loginContainer {
+    grid-template-columns: 1fr;
+  }
+}
