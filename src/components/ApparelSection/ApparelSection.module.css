@@ -1,0 +1,266 @@
+.section {
+  background: #f8f9fa;
+  padding: 70px 0 80px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ── Header ────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  gap: 20px;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #e63946;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.browseBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #111;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 11px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.browseBtn:hover {
+  background: #e63946;
+  transform: translateY(-2px);
+}
+
+/* ── Grid Layout ────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+/* First card spans 2 columns and 2 rows — "featured" tile */
+.cardFeatured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* ── Card ───────────────────────────────────── */
+.card {
+  position: relative;
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  min-height: 200px;
+  cursor: pointer;
+  background: #1a1a2e;
+  /* subtle box shadow */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+  transform: translateY(-4px);
+}
+
+.cardFeatured {
+  min-height: 416px; /* 2 × 200 + gap */
+}
+
+/* ── Image ──────────────────────────────────── */
+.imageWrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.imageZoomed {
+  transform: scale(1.08);
+}
+
+/* Dark gradient at the bottom */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+}
+
+/* ── Badge ──────────────────────────────────── */
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ── Card Content ───────────────────────────── */
+.cardContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.cardFeatured .cardTitle {
+  font-size: 1.5rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.itemCount {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+}
+
+.startingPrice {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.15);
+  padding: 2px 9px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.shopLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  letter-spacing: 0.3px;
+  margin-top: 2px;
+}
+
+.card:hover .shopLink {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cardFeatured {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 50px 16px 60px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cardFeatured {
+    grid-column: span 2;
+    grid-row: span 1;
+    min-height: 220px;
+  }
+  .card {
+    min-height: 160px;
+  }
+  .title {
+    font-size: 1.6rem;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .cardFeatured {
+    grid-column: 1 / -1;
+    min-height: 200px;
+  }
+  .card {
+    min-height: 140px;
+  }
+  .cardTitle {
+    font-size: 0.88rem;
+  }
+}

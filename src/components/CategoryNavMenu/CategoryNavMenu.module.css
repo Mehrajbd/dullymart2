@@ -1,0 +1,182 @@
+.categoryMegaMenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: white;
+  min-width: 980px;
+  max-width: 1140px;
+  width: 90vw;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border-top: 3px solid var(--accent-color, #e94560);
+  border-radius: 0 0 12px 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  padding: 24px 30px;
+}
+
+.container {
+  width: 100%;
+}
+
+.megaMenuContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.categoryHeader h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.allCatLink {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-color, #e94560);
+}
+
+.bodyGrid {
+  display: flex;
+  gap: 30px;
+}
+
+.menuLinks {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.megaMenuColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.subHeading {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--primary-color, #1a1a1a);
+  margin-bottom: 10px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.subHeading:hover {
+  color: var(--accent-color, #e94560);
+}
+
+.subItemList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.subItemList li {
+  margin-bottom: 6px;
+}
+
+.subItemList li a {
+  font-size: 0.8rem;
+  color: #666666;
+  transition: all 0.2s ease;
+}
+
+.subItemList li a:hover {
+  color: var(--accent-color, #e94560);
+  padding-left: 4px;
+}
+
+.megaMenuPromo {
+  width: 260px;
+}
+
+.promoImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.promoImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.promoImage:hover img {
+  transform: scale(1.08);
+}
+
+.promoOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  padding: 18px;
+  color: white;
+}
+
+.promoOverlay h4 {
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--accent-color, #e94560);
+}
+
+.promoOverlay p {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.promoLink {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .categoryMegaMenu {
+    position: static;
+    transform: none !important;
+    min-width: 100%;
+    width: 100%;
+    box-shadow: none;
+    border: none;
+    padding: 10px 0;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .bodyGrid {
+    flex-direction: column;
+  }
+
+  .menuLinks {
+    grid-template-columns: 1fr;
+  }
+
+  .megaMenuPromo {
+    display: none;
+  }
+}

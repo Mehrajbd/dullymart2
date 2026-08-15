@@ -1,0 +1,76 @@
+.toast {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  min-width: 300px;
+  background: white;
+  padding: 16px 20px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 3000;
+  border-left: 5px solid transparent;
+  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.success {
+  border-left-color: #28a745;
+}
+
+.error {
+  border-left-color: #ff4d4d;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success .icon {
+  background: #e9f7ef;
+  color: #28a745;
+}
+
+.error .icon {
+  background: #fff5f5;
+  color: #ff4d4d;
+}
+
+.message {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0 5px;
+}
+
+.closeBtn:hover {
+  color: #666;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}

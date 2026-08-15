@@ -1,0 +1,291 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  background: white;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  position: relative;
+  padding: 40px;
+  border-radius: 8px;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: #333;
+  cursor: pointer;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  gap: 40px;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mainImage {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.modalImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 5rem;
+  font-weight: 900;
+  opacity: 0.05;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 15px;
+}
+
+.thumb {
+  width: 60px;
+  height: 60px;
+  background: #eee;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.brandBox {
+  margin-bottom: 20px;
+}
+
+.brandLogo {
+  width: 100px;
+  height: 60px;
+  border: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #333;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ff0000;
+  margin-bottom: 20px;
+}
+
+.shortDesc {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.optionsSection {
+  margin-bottom: 30px;
+}
+
+.optionLabel {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.options {
+  display: flex;
+  gap: 10px;
+}
+
+.optionBtn {
+  padding: 8px 20px;
+  border: 1px solid #eee;
+  background: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.activeOption {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.quantity {
+  display: flex;
+  border: 1px solid #eee;
+}
+
+.quantity button {
+  width: 35px;
+  height: 45px;
+  background: #fff;
+  font-size: 1.2rem;
+}
+
+.quantity input {
+  width: 40px;
+  text-align: center;
+  border: none;
+  font-weight: 600;
+  border-left: 1px solid #eee;
+  border-right: 1px solid #eee;
+}
+
+.addToCart, .buyNow {
+  height: 45px;
+  padding: 0 25px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+
+.addToCart {
+  background: #333;
+  color: white;
+}
+
+.buyNow {
+  background: #444;
+  color: white;
+}
+
+.addToCart:hover, .buyNow:hover {
+  opacity: 0.9;
+}
+
+.wishlistBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.activeWish {
+  color: #ff0000;
+}
+
+.activeWish svg {
+  fill: #ff0000;
+}
+
+.wishlistBtn:hover {
+  text-decoration: underline;
+}
+
+.sidebarMeta {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.sidebarMeta span {
+  color: #333;
+}
+
+.share {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.shareIcons {
+  display: flex;
+  gap: 10px;
+}
+
+.shareIcon {
+  width: 32px;
+  height: 32px;
+  background: #3b5998;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.shareIcons span:nth-child(2) { background: #1da1f2; }
+.shareIcons span:nth-child(3) { background: #25d366; }
+.shareIcons span:nth-child(4) { background: #0088cc; }
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .modal {
+    padding: 20px;
+    width: 95%;
+  }
+}

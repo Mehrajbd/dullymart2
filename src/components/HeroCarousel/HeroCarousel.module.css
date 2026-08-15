@@ -1,0 +1,335 @@
+.heroSection {
+  position: relative;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f4f6f8 70%, #eaedf1 100%);
+  padding: 60px 20px 80px 20px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.heroHeader {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px auto;
+}
+
+.subHeading {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--accent-color, #e63946);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.mainTitle {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--primary-color, #1a1a1a);
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+.heroDescription {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+.carouselContainer {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+/* Nav Buttons */
+.navBtn {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  color: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  backdrop-filter: blur(8px);
+}
+
+.navBtn:hover {
+  background: #1a1a1a;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.prevBtn {
+  left: 20px;
+}
+
+.nextBtn {
+  right: 20px;
+}
+
+/* 3D Track */
+.carouselTrack {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.carouselCard {
+  position: absolute;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+  user-select: none;
+}
+
+.cardImageWrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.productImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.18));
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+/* Floating animation on active item */
+.centerCard .productImg {
+  animation: floatBob 4s ease-in-out infinite;
+  filter: drop-shadow(0 25px 35px var(--glow-color, rgba(0, 0, 0, 0.25)));
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.floorReflection {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  transition: all 0.4s ease;
+}
+
+.centerCard .floorReflection {
+  width: 170px;
+  height: 25px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 75%);
+  animation: shadowScale 4s ease-in-out infinite;
+}
+
+@keyframes shadowScale {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.5;
+  }
+}
+
+.itemBadge {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+}
+
+.cardInfo {
+  margin-top: 25px;
+  text-align: center;
+  opacity: 0.7;
+  transition: opacity 0.4s ease;
+}
+
+.centerCard .cardInfo {
+  opacity: 1;
+}
+
+.itemTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.itemSubtitle {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* Active details below carousel */
+.activeDetailsContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 25px;
+  z-index: 20;
+}
+
+.activeBadgeGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.activeCategory {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #777;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.activePrice {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--accent-color, #e63946);
+}
+
+.shopNowBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-color, #1a1a1a);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.shopNowBtn:hover {
+  background: var(--accent-color, #e63946);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(230, 57, 70, 0.35);
+}
+
+/* Dots Pagination */
+.dotsPagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  z-index: 20;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.activeDot {
+  width: 28px;
+  border-radius: 10px;
+  background: var(--primary-color, #1a1a1a);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .mainTitle {
+    font-size: 2.2rem;
+  }
+  .carouselTrack {
+    height: 300px;
+  }
+  .carouselCard {
+    width: 170px;
+  }
+  .cardImageWrapper {
+    width: 160px;
+    height: 160px;
+  }
+  .navBtn {
+    width: 44px;
+    height: 44px;
+  }
+  .prevBtn {
+    left: 5px;
+  }
+  .nextBtn {
+    right: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroSection {
+    padding: 40px 15px;
+  }
+  .mainTitle {
+    font-size: 1.8rem;
+  }
+  .carouselTrack {
+    height: 260px;
+  }
+  .carouselCard {
+    width: 140px;
+  }
+  .cardImageWrapper {
+    width: 130px;
+    height: 130px;
+  }
+  .activeDetailsContainer {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

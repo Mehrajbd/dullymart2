@@ -1,0 +1,188 @@
+.card {
+  background: #fff;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.imageContainer {
+  position: relative;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.productImageWrapper {
+  width: 100%;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.card:hover .productImage {
+  transform: scale(1.1);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 800;
+  color: #eee;
+}
+
+/* Badge Styling */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 2px;
+  z-index: 10;
+  color: #fff;
+}
+
+.sale { background: #d91212; }
+.new { background: #4CAF50; }
+.hot { background: #ff9800; }
+
+/* Hover Actions (Icons) */
+.hoverActions {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 15;
+}
+
+.card:hover .hoverActions {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -60%);
+}
+
+.actionBtn {
+  width: 45px;
+  height: 45px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.actionBtn:hover {
+  background: #333;
+  color: #fff;
+}
+
+.activeWish {
+  color: #d91212 !important;
+}
+
+/* Add to Cart Popup */
+.addToCartPopup {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45px;
+  background: #333;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  border: none;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 20;
+}
+
+.card:hover .addToCartPopup {
+  transform: translateY(0);
+}
+
+.addToCartPopup:hover {
+  background: #000;
+}
+
+/* Info Section */
+.info {
+  padding: 15px 10px;
+  text-align: center;
+}
+
+.name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.priceContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.price {
+  font-weight: 700;
+  color: #d91212;
+  font-size: 1rem;
+}
+
+.oldPrice {
+  color: #999;
+  text-decoration: line-through;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .hoverActions {
+    opacity: 1;
+    visibility: visible;
+    top: 10px;
+    right: 10px;
+    left: auto;
+    transform: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card:hover .hoverActions {
+    transform: none;
+  }
+  .actionBtn {
+    width: 35px;
+    height: 35px;
+  }
+  .addToCartPopup {
+    transform: translateY(0);
+    position: relative;
+    height: 40px;
+  }
+}

@@ -1,0 +1,75 @@
+.brandSection {
+  padding: 80px 0;
+  background: #fff;
+  border-top: 1px solid #f5f5f5;
+  border-bottom: 1px solid #f5f5f5;
+  overflow: hidden;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: #333;
+}
+
+.sliderContainer {
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  position: relative;
+}
+
+.sliderTrack {
+  display: flex;
+  width: fit-content;
+  animation: scroll 30s linear infinite;
+  gap: 80px;
+}
+
+.sliderContainer:hover .sliderTrack {
+  animation-play-state: paused;
+}
+
+.brandLogo {
+  flex: 0 0 auto;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #ddd;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  letter-spacing: -1px;
+}
+
+.brandLogo:hover {
+  color: #333;
+  transform: scale(1.1);
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 40px)); }
+}
+
+@media (max-width: 768px) {
+  .brandLogo {
+    font-size: 1.5rem;
+  }
+  .sliderTrack {
+    gap: 50px;
+  }
+}
